@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story Maze Generator | Kids Puzzle Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-paper="a4">
+  <header class="site-header no-print">
+    <a class="brand" href="index.html">
+      <span class="brand-badge" aria-hidden="true">🧩</span>
+      <span>Kids Puzzle Hub</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="word-search.html">Word Search</a>
+      <a href="word-scramble.html">Word Scramble</a>
+      <a href="maze.html" aria-current="page">Story Maze</a>
+    </nav>
+  </header>
+
+  <main class="page tool-page">
+    <section class="tool-intro no-print">
+      <p class="eyebrow">🗺️ Story Maze Generator</p>
+      <h1>Build a story maze</h1>
+      <p class="lede">Choose a story theme or write your own tale. Guide the explorer from the start badge to the prize on screen, or print a crisp black-and-white maze.</p>
+    </section>
+
+    <form id="maze-form" class="toolbar no-print">
+      <label class="field">Story theme
+        <select id="theme" name="theme">
+          <option value="" disabled selected hidden>Choose a story theme</option>
+        </select>
+      </label>
+      <label class="field">Difficulty
+        <select id="difficulty" name="difficulty">
+          <option value="10">Easy 10x10</option>
+          <option value="15">Medium 15x15</option>
+          <option value="20">Hard 20x20</option>
+        </select>
+      </label>
+      <label class="field">Paper size
+        <select id="paper-size" name="paper-size">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </label>
+      <div class="toolbar-actions">
+        <button type="submit" class="button button-primary-coral">✨ Make a Maze</button>
+        <button type="button" id="reset-path-button" class="button button-secondary" disabled>↺ Reset Path</button>
+        <button type="button" id="answer-toggle" class="button button-mint" disabled>Show Answer Key</button>
+        <button type="button" id="print-button" class="button button-secondary" disabled>🖨️ Print</button>
+      </div>
+    </form>
+
+    <section id="custom-panel" class="custom-panel no-print" hidden>
+      <h2>✏️ Create a custom story</h2>
+      <p>Write a cheerful title, three short encouraging lines, a character name badge, and pick a non-living prize icon.</p>
+      <div class="custom-maze-grid">
+        <label class="field">Story title
+          <input id="custom-title" type="text" maxlength="50" placeholder="The Sunny Treehouse Path" autocomplete="off">
+        </label>
+        <div class="custom-maze-pair">
+          <label class="field">Start name badge
+            <input id="custom-start-name" type="text" maxlength="16" placeholder="Explorer" autocomplete="off">
+          </label>
+          <label class="field">End prize icon
+            <select id="custom-end-emoji">
+              <option value="💎">💎 Gem</option>
+              <option value="🌻">🌻 Sunflower</option>
+              <option value="🌳">🌳 Tree</option>
+              <option value="🚀">🚀 Rocket</option>
+              <option value="🏠">🏠 House</option>
+              <option value="⭐">⭐ Star</option>
+              <option value="🍎">🍎 Apple</option>
+              <option value="🥕">🥕 Carrot</option>
+              <option value="🔑">🔑 Key</option>
+              <option value="🎁">🎁 Gift</option>
+              <option value="🏆">🏆 Trophy</option>
+              <option value="📚">📚 Books</option>
+              <option value="⛵">⛵ Sailboat</option>
+              <option value="🌷">🌷 Tulip</option>
+              <option value="🌙">🌙 Moon</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Story line 1
+          <input id="custom-line-1" type="text" maxlength="95" placeholder="Explorer walks a winding path under the bright sky." autocomplete="off">
+        </label>
+        <label class="field">Story line 2
+          <input id="custom-line-2" type="text" maxlength="95" placeholder="Every careful turn brings the adventure closer to the end." autocomplete="off">
+        </label>
+        <label class="field">Story line 3
+          <input id="custom-line-3" type="text" maxlength="95" placeholder="A shiny prize waits for a patient and brave finisher!" autocomplete="off">
+        </label>
+      </div>
+    </section>
+
+    <p id="form-message" class="form-message no-print" role="status"></p>
+
+    <article id="sheet" class="sheet paper-a4" hidden>
+      <header class="story-card">
+        <div class="story-card-top">
+          <span id="story-start-badge" class="story-badge">Start: Explorer</span>
+          <span id="story-end-badge" class="story-badge story-badge-end">Goal: 💎</span>
+        </div>
+        <h2 id="maze-title">Story Maze</h2>
+        <div id="story-lines" class="story-lines"></div>
+        <p class="drag-tip no-print">Tip: Drag with your mouse or finger from the start badge, or use keyboard arrow keys to reach the prize!</p>
+      </header>
+
+      <div class="maze-wrap">
+        <canvas id="maze-canvas" class="maze-canvas" tabindex="0" aria-label="Story maze canvas. Use arrow keys or drag from the start badge to the prize."></canvas>
+      </div>
+
+      <p id="celebration" class="celebration no-print" role="status" hidden></p>
+    </article>
+  </main>
+
+  <noscript>
+    <p class="form-message">Turn on JavaScript to build the story maze.</p>
+  </noscript>
+  <script src="words-data.js"></script>
+  <script src="maze.js"></script>
+</body>
+</html>

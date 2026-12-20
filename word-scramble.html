@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Scramble Maker | Kids Puzzle Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-paper="a4">
+  <header class="site-header no-print">
+    <a class="brand" href="index.html">
+      <span class="brand-badge" aria-hidden="true">🧩</span>
+      <span>Kids Puzzle Hub</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="word-search.html">Word Search</a>
+      <a href="word-scramble.html" aria-current="page">Word Scramble</a>
+      <a href="maze.html">Story Maze</a>
+    </nav>
+  </header>
+
+  <main class="page tool-page">
+    <section class="tool-intro no-print">
+      <p class="eyebrow">🔤 Word Scramble Maker</p>
+      <h1>Unscramble the words</h1>
+      <p class="lede">Pick a category or create your own list. Type the letters in the right order on screen, or print a clean worksheet for pencil practice.</p>
+    </section>
+
+    <form id="scramble-form" class="toolbar no-print">
+      <label class="field">Category
+        <select id="category" name="category">
+          <option value="" disabled selected hidden>Choose a category</option>
+        </select>
+      </label>
+      <label class="field">Hint style
+        <select id="hint-mode" name="hint-mode">
+          <option value="clue">Show Clue</option>
+          <option value="first-letter">Show First Letter</option>
+        </select>
+      </label>
+      <label class="field">Paper size
+        <select id="paper-size" name="paper-size">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </label>
+      <div class="toolbar-actions">
+        <button type="submit" class="button button-primary-coral">✨ Make a Puzzle</button>
+        <button type="button" id="answer-toggle" class="button button-mint" disabled>Show Answer Key</button>
+        <button type="button" id="print-button" class="button button-secondary" disabled>🖨️ Print</button>
+      </div>
+    </form>
+
+    <section id="custom-panel" class="custom-panel no-print" hidden>
+      <h2>✏️ Create a custom list</h2>
+      <p>Enter a topic title and eight words. Each word needs 3 to 8 letters and a short clue.</p>
+      <label class="field">Topic title
+        <input id="custom-title" type="text" maxlength="40" placeholder="Garden words" autocomplete="off">
+      </label>
+      <div id="custom-rows" class="custom-rows"></div>
+    </section>
+
+    <p id="form-message" class="form-message no-print" role="status"></p>
+
+    <article id="sheet" class="sheet paper-a4" hidden>
+      <header class="sheet-head">
+        <h2 id="puzzle-title">Word Scramble</h2>
+        <p id="sheet-note" class="sheet-note">Unscramble each set of letters and write the correct word in the spaces.</p>
+        <p class="drag-tip no-print">Tip: Tap a scrambled letter to fill boxes, tap a filled box to undo, or type with your keyboard!</p>
+      </header>
+
+      <ol id="scramble-list" class="scramble-list"></ol>
+
+      <div class="scramble-actions no-print">
+        <button type="button" id="check-button" class="button">✅ Check Answers</button>
+        <button type="button" id="clear-button" class="button button-secondary">↺ Clear Letters</button>
+      </div>
+
+      <p id="score-message" class="score-message no-print" role="status" hidden></p>
+    </article>
+  </main>
+
+  <noscript>
+    <p class="form-message">Turn on JavaScript to build the word scramble.</p>
+  </noscript>
+  <script src="words-data.js"></script>
+  <script src="puzzle-memory.js"></script>
+  <script src="word-scramble.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Project Name: Kids Puzzle Hub (Digital + Printable Puzzle Maker)
+
+## 1. Project Goal
+Build a colourful, kid-friendly, and print-ready web application featuring 3 interactive puzzles: **Word Search**, **Word Scramble**, and **Story Maze**. Teachers, parents, and book creators can use it both digitally on screens and by printing clean A4 / US Letter worksheets.
+
+## 2. Strict Global Rules
+- **Language Rule:** All website UI text, buttons, headings, word lists, clues, maze titles, and 3-line stories MUST be in clear, grammatically correct **English** only (strictly no Roman Urdu anywhere in the app).
+- **No Living Beings Icons Rule:** Strictly DO NOT use any human or animal emojis/faces anywhere in the app or maze. Use clean text name badges (e.g., "Ali", "Sara", "Leo", "Explorer") for characters, and ONLY use non-living objects, trees, flowers, or plants emojis (e.g., 🌳, 🌻, 🥕, 💎, 🏠, ⭐, 🚀, 🍎) for destinations/rewards.
+
+## 3. Website Structure & Common Features
+- **Home Page (`index.html`):** Clean, cheerful dashboard (Soft White, Sky Blue, Warm Yellow theme) with a top navigation bar and 3 large feature cards linking to:
+  1. `word-search.html` (Word Search Maker)
+  2. `word-scramble.html` (Word Scramble Maker)
+  3. `maze.html` (Story Maze Generator)
+- **Dual Mode (Digital Play + Print Mode):**
+  - **Digital Mode:** Kids can solve puzzles directly on mobile, tablet, or desktop (click/drag selection, keyboard typing, arrow keys/touch path) with a celebration message on completion.
+  - **Print / Save PDF Mode:** Clean `@media print` styling supporting **A4** and **8.5 x 11 inches (US Letter)** sizes. Only the puzzle title, story/clues, puzzle grid/maze, and word list should print (hide all input forms, menus, and buttons during print).
+- **Answer Key Toggle:** Every tool must have a "Show / Hide Answer Key" button that highlights the correct solution on screen and in print if toggled on.
+
+## 4. Database File (`words-data.js`) & Smart Logic
+- **20 Ready-Made Categories (30 words + short clues per category, word length 3–8 letters):**
+  1. Animals, 2. Birds, 3. Fruits, 4. Vegetables, 5. Colors, 6. Shapes, 7. Vehicles, 8. Space, 9. Weather, 10. Ocean Animals, 11. Insects, 12. Body Parts, 13. Clothes, 14. School Supplies, 15. Sports, 16. Professions, 17. Food, 18. Flowers, 19. Islamic Words, 20. Countries.
+- **20 Maze Story Themes:** Each theme must include:
+  - Attractive English Title (e.g., *"The Golden Treasure Hunt"*)
+  - Short 3-line encouraging English story
+  - `startName` (Text label only, e.g., `"Explorer"` or `"Sara"`)
+  - `endEmoji` (Non-living or plant emoji only, e.g., `💎` or `🌻`)
+- **Smart Anti-Repeat Memory:** Use browser `localStorage` to track which words a user has already played in a category, ensuring the next puzzle (e.g., switching from Word Search to Word Scramble) picks 8 completely fresh, unplayed words until the list is exhausted.
+- **Custom Input Option:** Include a `"+ Create Custom List"` option in the dropdowns so users can enter their own Topic Title and 8 custom words/clues (or custom maze title/story).
+
+## 5. Individual Tool Specifications
+
+### Tool 1: Word Search Maker (`word-search.html`)
+- **Inputs:** Category selector (20 categories or Custom List) + Grid Size (`10x10 Easy` or `12x12 Medium`).
+- **Logic:** Place 8 random words in the grid (Left-to-Right, Right-to-Left, Top-to-Bottom, Bottom-to-Top, and Diagonal) and fill empty cells with random uppercase letters (A–Z).
+- **Outputs:** Interactive click/drag grid + word checklist below + Answer Key highlight + Print button.
+
+### Tool 2: Word Scramble Maker (`word-scramble.html`)
+- **Inputs:** Category selector (20 categories or Custom List) + Hint toggle (`Show Clue` vs. `Show First Letter`).
+- **Logic:** Select 8 unplayed words, scramble their letters randomly (ensuring the scrambled order differs from the original word), and display letter boxes/lines matching the word length.
+- **Outputs:** Interactive input boxes with a "Check Answers" score button (Digital) + clean blank lines for handwriting (Print) + Answer Key toggle.
+
+### Tool 3: Story Maze Generator (`maze.html`)
+- **Inputs:** Story Theme selector (20 themes or Custom Story) + Difficulty (`Easy 10x10`, `Medium 15x15`, `Hard 20x20`).
+- **Logic:** Generate a solvable single-path maze using HTML5 Canvas (Recursive Backtracker algorithm). Render `startName` as a clean text badge at the entrance and `endEmoji` at the exit.
+- **Outputs:** Display the Title and 3-line encouraging story card above the maze. Support mouse/touch path drawing and keyboard arrow keys for digital play, plus Answer Key path line and A4 Print button.
