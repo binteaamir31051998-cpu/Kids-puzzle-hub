@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Search Maker | Kids Puzzle Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-paper="a4">
+  <header class="site-header no-print">
+    <a class="brand" href="index.html">
+      <span class="brand-badge" aria-hidden="true">🧩</span>
+      <span>Kids Puzzle Hub</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="word-search.html" aria-current="page">Word Search</a>
+      <a href="word-scramble.html">Word Scramble</a>
+      <a href="maze.html">Story Maze</a>
+    </nav>
+  </header>
+
+  <main class="page tool-page">
+    <section class="tool-intro no-print">
+      <p class="eyebrow">🔍 Word Search Maker</p>
+      <h1>Build a word search</h1>
+      <p class="lede">Pick a fun category or write your own list. Drag to highlight the eight hidden words on screen, or print a clean worksheet.</p>
+    </section>
+
+    <form id="puzzle-form" class="toolbar no-print">
+      <label class="field">Category
+        <select id="category" name="category">
+          <option value="" disabled selected hidden>Choose a category</option>
+        </select>
+      </label>
+      <label class="field">Grid size
+        <select id="grid-size" name="grid-size">
+          <option value="10">10x10 Easy</option>
+          <option value="12">12x12 Medium</option>
+        </select>
+      </label>
+      <label class="field">Paper size
+        <select id="paper-size" name="paper-size">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </label>
+      <div class="toolbar-actions">
+        <button type="submit" class="button button-primary-coral">✨ Make a Puzzle</button>
+        <button type="button" id="answer-toggle" class="button button-mint" disabled>Show Answer Key</button>
+        <button type="button" id="print-button" class="button button-secondary" disabled>🖨️ Print</button>
+      </div>
+    </form>
+
+    <section id="custom-panel" class="custom-panel no-print" hidden>
+      <h2>✏️ Create a custom list</h2>
+      <p>Enter a topic title and eight words. Each word needs 3 to 8 letters and a short clue.</p>
+      <label class="field">Topic title
+        <input id="custom-title" type="text" maxlength="40" placeholder="Garden words" autocomplete="off">
+      </label>
+      <div id="custom-rows" class="custom-rows"></div>
+    </section>
+
+    <p id="form-message" class="form-message no-print" role="status"></p>
+
+    <article id="sheet" class="sheet paper-a4" hidden>
+      <header class="sheet-head">
+        <h2 id="puzzle-title">Word Search</h2>
+        <p id="sheet-note" class="sheet-note">Find each word in the grid. Words may run across, down, or on a diagonal.</p>
+        <p id="drag-tip" class="drag-tip no-print">Tip: Drag left-to-right, top-to-bottom, or diagonally to the right!</p>
+      </header>
+
+      <div id="grid-wrap" class="grid-wrap">
+        <svg id="grid-overlay" class="grid-overlay no-print" aria-hidden="true"></svg>
+        <div id="grid" class="letter-grid" role="grid" aria-label="Word search grid"></div>
+      </div>
+
+      <section class="sheet-lists">
+        <div class="list-card list-card-words">
+          <h3>Words to find</h3>
+          <ul id="word-list" class="word-list"></ul>
+        </div>
+        <div class="list-card list-card-clues">
+          <h3>Clues</h3>
+          <ol id="clue-list" class="clue-list"></ol>
+        </div>
+      </section>
+
+      <p id="celebration" class="celebration no-print" role="status" hidden>🎉 Great job! You found all the words! ⭐</p>
+    </article>
+  </main>
+
+  <noscript>
+    <p class="form-message">Turn on JavaScript to build the word search.</p>
+  </noscript>
+  <script src="words-data.js"></script>
+  <script src="puzzle-memory.js"></script>
+  <script src="word-search.js"></script>
+</body>
+</html>
